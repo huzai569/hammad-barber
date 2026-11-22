@@ -1,9 +1,9 @@
 /* Yahan apni shop ki asal details likhein. */
 var SHOP = {
   name: "Gentle Men Hair Saloon",
-  whatsapp: "923130478544",          /* country code ke saath, bina + aur bina 0 ke */
+  whatsapp: "923130478544",          
   phoneShown: "0313 0478544",
-  instagram: "hammad.shaikh.125"        /* sirf username */
+  instagram: "hammad.shaikh.125"        
 };
 
 function waLink(text) {
