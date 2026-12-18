@@ -26,12 +26,14 @@ dt.min = iso;
 function niceDate(v) {
   if (!v) return "";
   var p = v.split("-");
-  return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  var date = new Date(+p[0], +p[1] - 1, +p[2]);
+  return date.toLocaleDateString("en-GB", { weekday: "long" }) + " " +
+    date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 function refresh() {
   var msg = "Assalam o Alaikum, main " + (nm.value.trim() || "...") + " hoon. Mujhe " + SHOP.name +
     " mein booking chahiye.\nService: " + sv.value + "\nTareekh: " + niceDate(dt.value) + "\nWaqt: " + tm.value +
-    "\nShukriya.";
+    "\nMujhe Price Bhi bata den .";
   send.href = waLink(msg);
 }
 ["input", "change"].forEach(function (e) { document.getElementById("bf").addEventListener(e, refresh); });
